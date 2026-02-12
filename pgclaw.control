@@ -1,0 +1,6 @@
+comment = 'pgclaw: OpenClaw agents as a PostgreSQL data type'
+default_version = '0.1.0'
+module_pathname = '$libdir/pgclaw'
+relocatable = false
+superuser = true
+schema = 'claw'

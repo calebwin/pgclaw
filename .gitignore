@@ -1,0 +1,8 @@
+/target
+*.so
+*.dylib
+*.dll
+
+
+notes/
+.env

@@ -1,0 +1,42 @@
+[package]
+name = "pgclaw"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[[bin]]
+name = "pgrx_embed_pgclaw"
+path = "src/bin/pgrx_embed.rs"
+
+[features]
+default = ["pg17"]
+pg14 = ["pgrx/pg14", "pgrx-tests/pg14"]
+pg15 = ["pgrx/pg15", "pgrx-tests/pg15"]
+pg16 = ["pgrx/pg16", "pgrx-tests/pg16"]
+pg17 = ["pgrx/pg17", "pgrx-tests/pg17"]
+pg_test = []
+
+[dependencies]
+pgrx = "0.12.9"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+rig-core = { version = "0.30", default-features = false, features = ["reqwest-rustls"] }
+reqwest = { version = "0.12", default-features = false }
+tokio = { version = "1", features = ["rt", "sync", "process", "time", "io-util", "macros"] }
+futures = "0.3"
+claude-agent-sdk = "0.1.1"
+
+[dev-dependencies]
+pgrx-tests = "0.12.9"
+
+[profile.dev]
+panic = "unwind"
+lto = "thin"
+
+[profile.release]
+panic = "unwind"
+opt-level = 3
+lto = "fat"
+codegen-units = 1
